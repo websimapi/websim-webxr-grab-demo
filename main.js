@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { XRControllerModelFactory } from 'three/addons/webxr/XRControllerModelFactory.js';
 import { XRHandModelFactory } from 'three/addons/webxr/XRHandModelFactory.js';
+import { VRButton } from 'three/addons/webxr/VRButton.js';
 import { loadAudio, isPinched } from './utils.js';
 
 let camera, scene, renderer;
