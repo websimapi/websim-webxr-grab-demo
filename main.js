@@ -7,6 +7,7 @@ let camera, scene, renderer;
 const controllers = [];
 const grabbableObjects = [];
 let grabSound, releaseSound;
+let audioListener;
 
 init();
 
@@ -16,6 +17,9 @@ async function init() {
 
   camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.01, 20);
   camera.position.set(0, 1.6, 0);
+
+  audioListener = new THREE.AudioListener();
+  camera.add(audioListener);
 
   renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setSize(window.innerWidth, window.innerHeight);
@@ -53,8 +57,8 @@ async function init() {
   setupXR();
 
   [grabSound, releaseSound] = await Promise.all([
-    loadAudio('grab.mp3', camera),
-    loadAudio('release.mp3', camera)
+    loadAudio('grab.mp3', audioListener),
+    loadAudio('release.mp3', audioListener)
   ]);
   
   document.body.appendChild(VRButton.createButton(renderer));
@@ -173,10 +177,8 @@ function updateHighlights() {
     }
 }
 
-
 function render() {
   controllers.forEach(handlePinch);
   updateHighlights();
   renderer.render(scene, camera);
 }
-
